@@ -1,4 +1,4 @@
-import type {BoultonFetchableResolver, ReaderAst} from '@boulton/react';
+import type {BoultonFetchableResolver, ReaderAst, FragmentReference} from '@boulton/react';
 import { user_detail_page as resolver } from '../user_detail_page.tsx';
 import User__user_profile_with_details, { ReadOutType as User__user_profile_with_details__outputType } from './User__user_profile_with_details.boulton';
 
@@ -19,7 +19,7 @@ const queryText = 'query user_detail_page  {\
 }';
 
 const normalizationAst = {notNeededForDemo: true};
-const readerAst: ReaderAst = [
+const readerAst: ReaderAst<ResolverParameterType> = [
   {
     kind: "Linked",
     response_name: "current_user",
@@ -51,26 +51,18 @@ export type ResolverParameterType = {
 };
 
 // The type, when returned from the resolver
-type ResolverReturnType = {
-  foo: string
-};
+export type ResolverReturnType = ResolverParameterType;
 
-// The type, when read out
-export type ReadOutType = {
-  foo: string
-};
+// the type, when read out (either via useLazyReference or via graph)
+export type ReadOutType = FragmentReference<ResolverParameterType, ResolverReturnType, TReadOutType>;
 
-export type ResolverType = {
-  readOut: ReadOutType,
-  resolverReturn: ResolverReturnType,
-  resolverParameter: ResolverParameterType,
-}
 const artifact: BoultonFetchableResolver<ResolverParameterType, ResolverReturnType, ReadOutType> = {
   kind: 'FetchableResolver',
   queryText,
   normalizationAst,
   readerAst,
-  resolver,
+  resolver: resolver as any,
+convert: (x) => { return x; },
 };
 
 export default artifact;
