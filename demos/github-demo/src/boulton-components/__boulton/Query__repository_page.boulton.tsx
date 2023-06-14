@@ -29,6 +29,12 @@ const queryText = 'query repository_page ($repositoryName: String!, $repositoryO
           author {\
             login,\
           },\
+          repository {\
+            name,\
+            owner {\
+              login,\
+            },\
+          },\
         },\
       },\
     },\
