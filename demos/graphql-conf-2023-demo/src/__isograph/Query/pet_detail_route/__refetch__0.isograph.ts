@@ -18,10 +18,12 @@ pet { \
   },\
   favorite_phrase,\
   name,\
+  nickname,\
   potential_new_best_friends {\
     id,\
     name,\
   },\
+  tagline,\
 }}}';
 
 const normalizationAst: NormalizationAst = [{
@@ -116,6 +118,11 @@ const normalizationAst: NormalizationAst = [{
         arguments: null,
       },
       {
+        kind: "Scalar",
+        fieldName: "nickname",
+        arguments: null,
+      },
+      {
         kind: "Linked",
         fieldName: "potential_new_best_friends",
         arguments: null,
@@ -131,6 +138,11 @@ const normalizationAst: NormalizationAst = [{
             arguments: null,
           },
         ],
+      },
+      {
+        kind: "Scalar",
+        fieldName: "tagline",
+        arguments: null,
       },
     ],
     },
