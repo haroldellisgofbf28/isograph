@@ -1,6 +1,6 @@
 import type {ReaderArtifact, ReaderAst} from '@isograph/react';
-import { header as resolver } from '../../../isograph-components/header.tsx';
-import User__avatar, { ReadOutType as User__avatar__outputType } from '../../User/avatar/reader.isograph';
+import { Header as resolver } from '../../../isograph-components/header.tsx';
+import User__Avatar, { ReadOutType as User__Avatar__outputType } from '../../User/Avatar/reader.isograph';
 
 // the type, when read out (either via useLazyReference or via graph)
 export type ReadOutType = (React.FC<any>);
@@ -22,9 +22,9 @@ const readerAst: ReaderAst<ReadFromStoreType> = [
       },
       {
         kind: "Resolver",
-        alias: "avatar",
+        alias: "Avatar",
         arguments: null,
-        readerArtifact: User__avatar,
+        readerArtifact: User__Avatar,
         usedRefetchQueries: [],
       },
     ],
@@ -35,7 +35,7 @@ export type ResolverParameterType = { data:
 {
   viewer: {
     name: (string | null),
-    avatar: User__avatar__outputType,
+    Avatar: User__Avatar__outputType,
   },
 },
 [index: string]: any };
@@ -47,7 +47,7 @@ const artifact: ReaderArtifact<ReadFromStoreType, ResolverParameterType, ReadOut
   kind: "ReaderArtifact",
   resolver: resolver as any,
   readerAst,
-  variant: { kind: "Component", componentName: "Query.header" },
+  variant: { kind: "Component", componentName: "Query.Header" },
 };
 
 export default artifact;
