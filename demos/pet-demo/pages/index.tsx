@@ -7,10 +7,9 @@ export default function Home() {
     <>
       <Head>
         <title>Robert&apos;s Pet List 3000</title>
-        <meta name="description" content="Demo for GraphQL Conf 2023" />
       </Head>
       <ThemeProvider theme={theme}>
-        <GraphQLConfDemo />
+        <GraphQLConfDemo initialState={{ kind: 'Home' }} />
       </ThemeProvider>
     </>
   );
