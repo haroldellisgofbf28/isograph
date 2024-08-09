@@ -7,12 +7,12 @@ const nestedRefetchQueries: RefetchQueryNormalizationArtifactWrapper[] = [
   { artifact: refetchQuery0, allowedVariables: ["checkin_id", ] },
 ];
 
-const queryText = 'query PetCheckinsCard ($count: Int!, $id: ID!) {\
+const queryText = 'query PetCheckinsCard ($skip: Int, $limit: Int, $id: ID!) {\
   node____id___v_id: node(id: $id) {\
     ... on Pet {\
       __typename,\
       id,\
-      checkins____count___v_count: checkins(count: $count) {\
+      checkins____skip___v_skip____limit___v_limit: checkins(skip: $skip, limit: $limit) {\
         id,\
         location,\
         time,\
@@ -51,8 +51,13 @@ const normalizationAst: NormalizationAst = [
             fieldName: "checkins",
             arguments: [
               [
-                "count",
-                { kind: "Variable", name: "count" },
+                "skip",
+                { kind: "Variable", name: "skip" },
+              ],
+
+              [
+                "limit",
+                { kind: "Variable", name: "limit" },
               ],
             ],
             selections: [
