@@ -31,7 +31,12 @@ impl<T> Eq for MemoRef<T> {}
 impl<T: 'static + Clone> MemoRef<T> {
     pub fn new(db: &dyn DatabaseDyn, derived_node_id: DerivedNodeId) -> Self {
         Self {
-            db: db as *const _ as *const dyn DatabaseDyn,
+            db: unsafe {
+                core::mem::transmute::<
+                    *const (dyn DatabaseDyn + '_),
+                    *const (dyn DatabaseDyn + 'static),
+                >(db)
+            },
             derived_node_id,
             phantom: PhantomData,
         }
